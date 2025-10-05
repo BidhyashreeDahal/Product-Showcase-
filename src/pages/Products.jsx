@@ -1,18 +1,10 @@
-import products from "../data/products.json";
+import ProductList from "../ui/ProductList";
 
 function Products() {
     return (
-        <div>
-            <h1>Products</h1>
-            <ul>
-                {products.map((product) => (
-                    <li key={product.id}>
-                        <h2>{product.name}</h2>
-                        <p>{product.description}</p>
-                        <strong>${product.price}</strong>
-                    </li>
-                ))}
-            </ul>
+        <div className="p-10 bg-gray-50 min-h-screen">
+            <h1 className="text-4xl font-bold text-center text-indigo-700 mb-12">Our Products</h1>
+            <ProductList />
         </div>
     );
 }

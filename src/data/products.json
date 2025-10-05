@@ -2,19 +2,29 @@
   {
     "id": 1,
     "name": "Laptop",
-    "price": 999.99,
-    "description": "High-performance laptop with 16GB RAM and 512GB SSD."
+    "price": 899,
+    "image": "/images/laptop.jpg",
+    "category": "Electronics"
   },
   {
     "id": 2,
-    "name": "Smartphone",
-    "price": 699.99,
-    "description": "Latest smartphone with excellent camera and battery life."
+    "name": "Headphones",
+    "price": 199,
+    "image": "/images/headphones.jpg",
+    "category": "Electronics"
   },
   {
     "id": 3,
-    "name": "Headphones",
-    "price": 199.99,
-    "description": "Noise-cancelling wireless headphones."
+    "name": "Running Shoes",
+    "price": 120,
+    "image": "/images/shoes.jpg",
+    "category": "Fashion"
+  },
+  {
+    "id": 4,
+    "name": "T-Shirt",
+    "price": 25,
+    "image": "/images/tshirt.jpg",
+    "category": "Fashion"
   }
 ]
