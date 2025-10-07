@@ -9,18 +9,16 @@ import Footer from "./ui/Footer";
 function App() {
     return (
         <Router>
-            <div className="app-wrapper">
-                <Header />
-                <NavBar />
-                <main className="main-content">
-                    <Routes>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/products" element={<Products />} />
-                        <Route path="/product/:id" element={<ProductDetail />} />
-                    </Routes>
-                </main>
-                <Footer />
-            </div>
+            <Header />
+            <NavBar />
+            <main className="p-6">
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/products" element={<Products />} />
+                    <Route path="/product/:id" element={<ProductDetail />} />
+                </Routes>
+            </main>
+            <Footer />
         </Router>
     );
 }

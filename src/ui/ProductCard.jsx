@@ -1,13 +1,20 @@
+// src/components/ProductCard.jsx
 import { Link } from "react-router-dom";
 
 function ProductCard({ product }) {
     return (
-        <div className="card">
-            <img src={product.image} alt={product.name} className="w-full h-40 object-cover rounded-md" />
-            <h3 className="mt-2 text-lg font-semibold">{product.name}</h3>
-            <p className="text-gray-600">${product.price.toFixed(2)}</p>
-            <Link to={`/product/${product.id}`}>
-                <button className="mt-2">View Details</button>
+        <div className="product-card">
+            <img
+                src={product.image}
+                alt={product.name}
+                className="product-card__image"
+            />
+            <h3 className="product-card__title">{product.name}</h3>
+            <p className="product-card__price">${product.price.toFixed(2)}</p>
+            <Link to={`/product/${product.id}`} className="product-card__link">
+                <button className="product-card__button" aria-label={`View details for ${product.name}`}>
+                    View
+                </button>
             </Link>
         </div>
     );

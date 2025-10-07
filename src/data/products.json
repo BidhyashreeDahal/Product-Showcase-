@@ -3,28 +3,33 @@
     "id": 1,
     "name": "Laptop",
     "price": 899,
-    "image": "/images/laptop.jpg",
-    "category": "Electronics"
+    "image": "/laptop.jpeg",
+    "category": "Electronics",
+    "description": "A high-performance laptop suitable for work and light gaming."
   },
   {
     "id": 2,
     "name": "Headphones",
     "price": 199,
-    "image": "/images/headphones.jpg",
-    "category": "Electronics"
+    "image": "/img.png",
+    "category": "Electronics",
+    "description": "Noise-cancelling over-ear headphones with rich sound."
   },
   {
     "id": 3,
     "name": "Running Shoes",
     "price": 120,
-    "image": "/images/shoes.jpg",
-    "category": "Fashion"
+    "image": "/shoes.jpg",
+    "category": "Fashion",
+    "description": "Breathable running shoes with excellent cushioning."
   },
   {
     "id": 4,
     "name": "T-Shirt",
     "price": 25,
-    "image": "/images/tshirt.jpg",
-    "category": "Fashion"
+    "image": "/tshirt.png",
+    "category": "Fashion",
+    "description": "Classic cotton t-shirt with a comfortable fit."
   }
 ]
+
