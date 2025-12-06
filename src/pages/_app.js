@@ -1,12 +1,13 @@
 import "../styles/globals.css";
-import { ProductProvider } from "../components/ProductContext";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
-function MyApp({ Component, pageProps }) {
+export default function MyApp({ Component, pageProps }) {
   return (
-    <ProductProvider>
+    <>
+      <Header />
       <Component {...pageProps} />
-    </ProductProvider>
+      <Footer />
+    </>
   );
 }
-
-export default MyApp;
