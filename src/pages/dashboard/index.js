@@ -1,62 +1,121 @@
+// src/pages/dashboard/index.js
 import { useEffect, useState } from "react";
-import { useRouter } from "next/router";
 import Link from "next/link";
+import { useRouter } from "next/router";
 
-export default function DashboardPage() {
-  const router = useRouter();
+export default function Dashboard() {
+  const [products, setProducts] = useState([]);
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
-  // Fetch logged-in user
   useEffect(() => {
-    async function loadUser() {
-      const res = await fetch("/api/auth/me");
-      const data = await res.json();
+    async function loadDashboard() {
+      // Load logged-in user
+      const userRes = await fetch("/api/auth/me");
+      const userData = await userRes.json();
 
-      if (!data.authenticated) {
+      if (!userData.authenticated) {
         router.push("/login");
         return;
       }
 
-      setUser(data.user);
-      setLoading(false);
+      setUser(userData.user);
+
+      // ----------------------------------
+      // Load correct products based on role
+      // ----------------------------------
+
+      let res;
+
+      if (userData.user.role === "admin") {
+        // Admin → load ALL products
+        res = await fetch("/api/posts/all");
+      } else {
+        // Author → load ONLY their products
+        res = await fetch("/api/posts/list");
+      }
+
+      const data = await res.json();
+      setProducts(data.products || []);
     }
 
-    loadUser();
+    loadDashboard();
   }, []);
 
-  if (loading) return <p style={{ padding: 20 }}>Loading user...</p>;
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div style={{ padding: 20 }}>
       <h1>Dashboard</h1>
 
-      <p><strong>Logged in as:</strong> {user.email}</p>
-      <p><strong>Role:</strong> {user.role}</p>
+      <p>Logged in as: {user?.email}</p>
+      <p>Role: {user?.role}</p>
 
-      {/* RBAC UI */}
-      <div style={{ marginTop: "30px" }}>
-        <h2>Actions</h2>
+      {/* Author + Admin → Create new */}
+      {(user?.role === "author" || user?.role === "admin") && (
+        <Link href="/dashboard/create">
+          <button style={{ marginTop: 10 }}>Create New Product</button>
+        </Link>
+      )}
 
-        {(user.role === "admin" || user.role === "author") && (
-          <>
-            <Link href="/dashboard/create">
-              <button style={{ marginRight: "10px" }}>Create Product</button>
+      <hr style={{ margin: "20px 0" }} />
+
+      <h2>Your Products</h2>
+
+      {products.length === 0 && (
+        <p>No products found.</p>
+      )}
+
+      {products.map((p) => (
+        <div
+          key={p.id}
+          style={{
+            border: "1px solid #ccc",
+            padding: 10,
+            marginBottom: 10,
+            borderRadius: 8,
+          }}
+        >
+          <h3>{p.title}</h3>
+          <p>{p.description?.substring(0, 80)}...</p>
+
+          <Link href={`/products/${p.id}`}>
+            <button style={{ marginRight: 10 }}>View</button>
+          </Link>
+
+          {/* Edit: Owner OR Admin */}
+          {(user?.email === p.author || user?.role === "admin") && (
+            <Link href={`/dashboard/edit/${p.id}`}>
+              <button style={{ marginRight: 10 }}>Edit</button>
             </Link>
-          </>
-        )}
+          )}
 
-        {user.role === "admin" && (
-          <p style={{ marginTop: "10px", color: "red" }}>
-            Admin can delete any product.
-          </p>
-        )}
-      </div>
+          {/* Delete: Admin ONLY */}
+          {user?.role === "admin" && (
+            <button
+              style={{ background: "red", color: "white" }}
+              onClick={async () => {
+                if (!confirm("Delete this product?")) return;
 
-      <div style={{ marginTop: "40px" }}>
-        <h2>Your Products</h2>
-        <p>Later we will load products from Contentful here with Edit/Delete buttons.</p>
-      </div>
+                const res = await fetch("/api/posts/delete", {
+                  method: "DELETE",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ id: p.id }),
+                });
+
+                if (res.ok) {
+                  setProducts((prev) =>
+                    prev.filter((item) => item.id !== p.id)
+                  );
+                } else {
+                  alert("Delete failed");
+                }
+              }}
+            >
+              Delete
+            </button>
+          )}
+        </div>
+      ))}
     </div>
   );
 }
